@@ -1,0 +1,317 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    overflow-x: hidden;
+}
+
+/* ===========================
+   SEARCH PAGE STYLES
+   =========================== */
+.search-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 50%, #f67280 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.search-page h1 {
+    color: white;
+    font-size: 3em;
+    margin-bottom: 40px;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    padding: 0 20px;
+    animation: fadeIn 1s ease-in;
+}
+
+.search-container {
+    position: relative;
+    z-index: 10;
+}
+
+.search-box {
+    padding: 20px 30px;
+    font-size: 1.3em;
+    border: 3px solid white;
+    border-radius: 50px;
+    width: 400px;
+    max-width: 90vw;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.search-box:focus {
+    outline: none;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+    transform: scale(1.05);
+}
+
+/* ===========================
+   DENIAL PAGE STYLES
+   =========================== */
+.denial-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #555 0%, #333 100%);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.denial-page h1 {
+    color: #ff6b9d;
+    font-size: 2.5em;
+    text-align: center;
+    padding: 0 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    animation: shake 0.5s ease-in-out;
+}
+
+/* ===========================
+   LETTER PAGE STYLES
+   =========================== */
+.letter-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffeef8 0%, #ffd4e5 50%, #ffb3d9 100%);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 40px 20px;
+}
+
+/* ===========================
+   SCROLL CONTAINER
+   =========================== */
+.scroll-container {
+    position: relative;
+    max-width: 800px;
+    width: 100%;
+    animation: scrollUnfold 2s ease-out;
+    z-index: 10;
+}
+
+.scroll {
+    background: linear-gradient(to bottom, #f4e4c1 0%, #e8d4a8 50%, #f4e4c1 100%);
+    border: 2px solid #8b6f47;
+    border-radius: 10px;
+    padding: 60px 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 0 20px rgba(139, 111, 71, 0.1);
+    position: relative;
+    font-family: 'Brush Script MT', cursive;
+}
+
+/* Scroll edges effect */
+.scroll::before,
+.scroll::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: linear-gradient(to right, #8b6f47 0%, #f4e4c1 5%, #f4e4c1 95%, #8b6f47 100%);
+}
+
+.scroll::before {
+    top: 0;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.scroll::after {
+    bottom: 0;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+/* ===========================
+   LETTER CONTENT
+   =========================== */
+.letter-content {
+    color: #2c1810;
+    font-size: 1.1em;
+    line-height: 1.8;
+    text-align: left;
+    position: relative;
+    z-index: 1;
+}
+
+.letter-content p {
+    margin-bottom: 20px;
+    text-indent: 40px;
+}
+
+.letter-content strong {
+    font-size: 1.2em;
+}
+
+.signature {
+    text-align: right;
+    margin-top: 30px;
+    font-size: 1.3em;
+    font-style: italic;
+}
+
+/* ===========================
+   QR CODE CONTAINER
+   =========================== */
+.qr-container {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    background: white;
+    padding: 10px;
+    border: 2px solid #8b6f47;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.qr-container img {
+    width: 120px;
+    height: 120px;
+    display: block;
+}
+
+.qr-label {
+    text-align: center;
+    font-size: 0.8em;
+    margin-top: 5px;
+    color: #2c1810;
+    font-family: Georgia, serif;
+}
+
+/* ===========================
+   DECORATIONS
+   =========================== */
+.rose {
+    position: absolute;
+    font-size: 3em;
+    animation: float 3s ease-in-out infinite;
+}
+
+.butterfly {
+    position: absolute;
+    font-size: 2em;
+    animation: flutter 4s ease-in-out infinite;
+}
+
+.bunny {
+    position: absolute;
+    font-size: 2.5em;
+    animation: hop 2s ease-in-out infinite;
+}
+
+/* ===========================
+   ANIMATIONS
+   =========================== */
+@keyframes float {
+    0%, 100% { 
+        transform: translateY(0px) rotate(0deg); 
+    }
+    50% { 
+        transform: translateY(-20px) rotate(5deg); 
+    }
+}
+
+@keyframes flutter {
+    0%, 100% { 
+        transform: translate(0, 0) rotate(0deg); 
+    }
+    25% { 
+        transform: translate(10px, -10px) rotate(5deg); 
+    }
+    50% { 
+        transform: translate(-5px, -20px) rotate(-5deg); 
+    }
+    75% { 
+        transform: translate(15px, -10px) rotate(3deg); 
+    }
+}
+
+@keyframes hop {
+    0%, 100% { 
+        transform: translateY(0); 
+    }
+    50% { 
+        transform: translateY(-15px); 
+    }
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(-20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+@keyframes shake {
+    0%, 100% { 
+        transform: translateX(0); 
+    }
+    25% { 
+        transform: translateX(-10px); 
+    }
+    75% { 
+        transform: translateX(10px); 
+    }
+}
+
+@keyframes scrollUnfold {
+    0% {
+        transform: scaleY(0);
+        opacity: 0;
+    }
+    100% {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+}
+
+/* ===========================
+   HIDDEN AUDIO PLAYER
+   =========================== */
+#bgAudio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+   =========================== */
+@media (max-width: 768px) {
+    .search-page h1 {
+        font-size: 2em;
+    }
+    
+    .scroll {
+        padding: 40px 30px;
+    }
+    
+    .letter-content {
+        font-size: 1em;
+    }
+    
+    .qr-container {
+        position: static;
+        margin: 30px auto 0;
+        width: fit-content;
+    }
+}
